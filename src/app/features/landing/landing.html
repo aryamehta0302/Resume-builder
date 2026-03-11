@@ -1,0 +1,89 @@
+<div class="landing">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Powered by AI</span>
+      <h1>Build a Resume That <span class="gradient-text">Lands Interviews</span></h1>
+      <p class="subtitle">
+        Create professional, ATS-optimized resumes in minutes with our AI-powered builder.
+        Stand out from the crowd and get noticed by recruiters.
+      </p>
+      <div class="hero-actions">
+        @if (auth.isAuthenticated()) {
+          <a mat-flat-button color="primary" routerLink="/dashboard" class="hero-btn primary-btn">
+            Go to Dashboard
+            <mat-icon>arrow_forward</mat-icon>
+          </a>
+        } @else {
+          <a mat-flat-button color="primary" routerLink="/auth/signup" class="hero-btn primary-btn">
+            Get Started — It's Free
+            <mat-icon>arrow_forward</mat-icon>
+          </a>
+          <a mat-stroked-button routerLink="/auth/login" class="hero-btn secondary-btn">
+            Sign In
+          </a>
+        }
+      </div>
+      <p class="hero-note">No credit card required</p>
+    </div>
+    <div class="hero-visual">
+      <div class="preview-mockup">
+        <div class="mockup-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <div class="mockup-body">
+          <div class="mock-header"></div>
+          <div class="mock-line w80"></div>
+          <div class="mock-line w60"></div>
+          <div class="mock-section"></div>
+          <div class="mock-line w90"></div>
+          <div class="mock-line w70"></div>
+          <div class="mock-line w85"></div>
+          <div class="mock-section"></div>
+          <div class="mock-line w75"></div>
+          <div class="mock-line w65"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2>Everything You Need to <span class="gradient-text">Get Hired</span></h2>
+    <p class="section-subtitle">Our AI-powered platform gives you the tools to create resumes that stand out</p>
+
+    <div class="features-grid">
+      @for (f of features; track f.title) {
+        <div class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>{{ f.icon }}</mat-icon>
+          </div>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <h2>Ready to Build Your Perfect Resume?</h2>
+    <p>Join thousands of job seekers who landed their dream job with our AI Resume Builder</p>
+    @if (!auth.isAuthenticated()) {
+      <a mat-flat-button color="primary" routerLink="/auth/signup" class="hero-btn primary-btn">
+        Start Building for Free
+        <mat-icon>arrow_forward</mat-icon>
+      </a>
+    } @else {
+      <a mat-flat-button color="primary" routerLink="/builder" class="hero-btn primary-btn">
+        Create New Resume
+        <mat-icon>arrow_forward</mat-icon>
+      </a>
+    }
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 AI Resume Builder. Built with Angular &amp; AI.</p>
+  </footer>
+</div>

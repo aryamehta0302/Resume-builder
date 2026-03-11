@@ -1,0 +1,66 @@
+<mat-toolbar class="app-header">
+  <div class="header-left">
+    <a routerLink="/dashboard" class="logo">
+      <mat-icon class="logo-icon">description</mat-icon>
+      <span class="logo-text">AI Resume Builder</span>
+    </a>
+  </div>
+
+  <div class="header-center">
+    @if (auth.isAuthenticated()) {
+      <nav class="nav-links">
+        <a routerLink="/dashboard" routerLinkActive="active" mat-button>
+          <mat-icon>dashboard</mat-icon>
+          Dashboard
+        </a>
+        <a routerLink="/builder" routerLinkActive="active" mat-button>
+          <mat-icon>edit_document</mat-icon>
+          Builder
+        </a>
+        <a routerLink="/ai-tools" routerLinkActive="active" mat-button>
+          <mat-icon>auto_awesome</mat-icon>
+          AI Tools
+        </a>
+      </nav>
+    }
+  </div>
+
+  <div class="header-right">
+    <button mat-icon-button (click)="toggleTheme()" [matTooltip]="theme.isDark() ? 'Light mode' : 'Dark mode'">
+      <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+
+    @if (auth.isAuthenticated()) {
+      <button mat-icon-button [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+
+      <mat-menu #userMenu="matMenu">
+        <div class="user-menu-header">
+          <mat-icon>account_circle</mat-icon>
+          <div>
+            <p class="user-name">{{ auth.user()?.displayName }}</p>
+            <p class="user-email">{{ auth.user()?.email }}</p>
+          </div>
+        </div>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="navigateTo('/dashboard')">
+          <mat-icon>dashboard</mat-icon>
+          <span>Dashboard</span>
+        </button>
+        <button mat-menu-item (click)="navigateTo('/profile')">
+          <mat-icon>settings</mat-icon>
+          <span>Settings</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    } @else {
+      <a routerLink="/auth/login" mat-stroked-button class="login-btn">Login</a>
+      <a routerLink="/auth/signup" mat-flat-button color="primary" class="signup-btn">Get Started</a>
+    }
+  </div>
+</mat-toolbar>

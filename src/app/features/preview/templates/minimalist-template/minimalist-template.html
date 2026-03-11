@@ -1,0 +1,100 @@
+<div class="minimalist-resume" [style.font-family]="resume().theme.fontFamily">
+  <!-- Header - clean and simple -->
+  <header class="resume-header">
+    <h1 class="name">{{ resume().personalInfo.firstName }} {{ resume().personalInfo.lastName }}</h1>
+    @if (resume().personalInfo.title) {
+      <p class="title">{{ resume().personalInfo.title }}</p>
+    }
+    <div class="contact-line">
+      @if (resume().personalInfo.email) { <span>{{ resume().personalInfo.email }}</span> }
+      @if (resume().personalInfo.phone) { <span>{{ resume().personalInfo.phone }}</span> }
+      @if (resume().personalInfo.location) { <span>{{ resume().personalInfo.location }}</span> }
+      @if (resume().personalInfo.linkedin) { <span>{{ resume().personalInfo.linkedin }}</span> }
+    </div>
+  </header>
+
+  <hr class="main-divider" />
+
+  <!-- Summary -->
+  @if (resume().personalInfo.summary) {
+    <section class="section">
+      <p class="summary">{{ resume().personalInfo.summary }}</p>
+    </section>
+  }
+
+  <!-- Experience -->
+  @if (resume().experience.length > 0) {
+    <section class="section">
+      <h2 class="section-title">EXPERIENCE</h2>
+      @for (exp of resume().experience; track exp.id) {
+        <div class="entry">
+          <div class="entry-row">
+            <strong>{{ exp.position }}</strong>
+            <span class="date">{{ exp.startDate }} – {{ exp.current ? 'Present' : exp.endDate }}</span>
+          </div>
+          <p class="company">{{ exp.company }}@if (exp.location) {, {{ exp.location }}}</p>
+          @if (exp.bulletPoints.length > 0) {
+            <ul>
+              @for (bp of exp.bulletPoints; track $index) {
+                @if (bp) { <li>{{ bp }}</li> }
+              }
+            </ul>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  <!-- Education -->
+  @if (resume().education.length > 0) {
+    <section class="section">
+      <h2 class="section-title">EDUCATION</h2>
+      @for (edu of resume().education; track edu.id) {
+        <div class="entry">
+          <div class="entry-row">
+            <strong>{{ edu.degree }}@if (edu.field) { in {{ edu.field }}}</strong>
+            <span class="date">{{ edu.startDate }} – {{ edu.current ? 'Present' : edu.endDate }}</span>
+          </div>
+          <p class="company">{{ edu.institution }}@if (edu.gpa) { | GPA: {{ edu.gpa }}}</p>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- Skills -->
+  @if (resume().skills.length > 0) {
+    <section class="section">
+      <h2 class="section-title">SKILLS</h2>
+      <p class="skills-line">
+        @for (skill of resume().skills; track skill.id; let last = $last) {
+          {{ skill.name }}@if (!last) {  ·  }
+        }
+      </p>
+    </section>
+  }
+
+  <!-- Projects -->
+  @if (resume().projects.length > 0) {
+    <section class="section">
+      <h2 class="section-title">PROJECTS</h2>
+      @for (proj of resume().projects; track proj.id) {
+        <div class="entry">
+          <strong>{{ proj.name }}</strong>
+          @if (proj.description) { <p class="desc">{{ proj.description }}</p> }
+        </div>
+      }
+    </section>
+  }
+
+  <!-- Certifications -->
+  @if (resume().certifications.length > 0) {
+    <section class="section">
+      <h2 class="section-title">CERTIFICATIONS</h2>
+      @for (cert of resume().certifications; track cert.id) {
+        <div class="entry-inline">
+          <strong>{{ cert.name }}</strong> – {{ cert.issuer }}@if (cert.date) { ({{ cert.date }})}
+        </div>
+      }
+    </section>
+  }
+</div>

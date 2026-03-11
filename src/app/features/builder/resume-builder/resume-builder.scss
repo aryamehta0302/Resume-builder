@@ -1,0 +1,289 @@
+.builder-layout {
+  display: flex;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+  background: var(--bg-primary, #f8f9fa);
+
+  &.preview-hidden {
+    .builder-form-panel {
+      flex: 1;
+      max-width: 100%;
+    }
+  }
+}
+
+.builder-form-panel {
+  flex: 1;
+  max-width: 55%;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color, #e5e7eb);
+  background: var(--surface-color, #ffffff);
+  overflow: hidden;
+}
+
+.builder-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  background: var(--surface-color, #ffffff);
+
+  .resume-title-input {
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary, #1a1a2e);
+    background: transparent;
+    outline: none;
+    flex: 1;
+    padding: 8px 0;
+
+    &:focus {
+      border-bottom: 2px solid #6366f1;
+    }
+  }
+
+  .toolbar-actions {
+    display: flex;
+    gap: 4px;
+  }
+}
+
+.builder-tabs {
+  flex: 1;
+  overflow: hidden;
+
+  ::ng-deep .mat-mdc-tab-body-wrapper {
+    flex: 1;
+    overflow: auto;
+  }
+
+  ::ng-deep .mat-mdc-tab-labels {
+    padding: 0 16px;
+  }
+
+  .tab-label {
+    margin-left: 6px;
+    font-size: 13px;
+  }
+}
+
+.tab-content {
+  padding: 24px;
+  max-width: 800px;
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary, #1a1a2e);
+    margin: 0 0 16px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    h3, h4 {
+      margin: 0;
+    }
+
+    .section-actions {
+      display: flex;
+      gap: 8px;
+    }
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 16px;
+
+  .full-width {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summary-section {
+  margin: 24px 0;
+}
+
+// Bullet points
+.bullet-points-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+
+  .bp-actions {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+}
+
+.bullet-point-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+
+  .bp-marker {
+    color: var(--text-secondary, #6b7280);
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .bp-input {
+    flex: 1;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    background: var(--bg-primary, #f8f9fa);
+    color: var(--text-primary, #1a1a2e);
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: #6366f1;
+    }
+  }
+
+  .bp-action {
+    opacity: 0.5;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+// Skills grid
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-card {
+  .skill-card-content {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+
+    .skill-name {
+      flex: 2;
+    }
+
+    .skill-level {
+      flex: 1;
+    }
+
+    .skill-category {
+      flex: 1;
+    }
+  }
+}
+
+// Inline cards for certifications, achievements, social links
+.sub-section {
+  padding: 16px 0;
+}
+
+.inline-card {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 4px;
+
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+// Empty state
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--text-secondary, #6b7280);
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    opacity: 0.3;
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+}
+
+// Right preview panel
+.builder-preview-panel {
+  flex: 1;
+  overflow: auto;
+  background: var(--bg-primary, #f0f0f0);
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+// Responsive design
+@media (max-width: 1024px) {
+  .builder-layout {
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 64px);
+
+    .builder-form-panel {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .builder-preview-panel {
+      height: 600px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .tab-label {
+    display: none;
+  }
+
+  .tab-content {
+    padding: 16px;
+  }
+
+  .inline-card {
+    flex-wrap: wrap;
+  }
+
+  .skill-card .skill-card-content {
+    flex-wrap: wrap;
+  }
+}

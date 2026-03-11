@@ -1,0 +1,17 @@
+<button
+  mat-stroked-button
+  class="ai-btn"
+  [disabled]="loading() || disabled()"
+  [matTooltip]="tooltip()"
+  (click)="onClick()"
+>
+  @if (loading()) {
+    <mat-spinner diameter="18" class="ai-spinner"></mat-spinner>
+    <span>Processing...</span>
+  } @else {
+    <ng-container>
+      <mat-icon class="ai-icon">auto_awesome</mat-icon>
+      <span>{{ label() }}</span>
+    </ng-container>
+  }
+</button>

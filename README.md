@@ -1,59 +1,157 @@
-# AiResumeBuilder
+# 🧠 AI Resume Builder
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.2.
+> Build professional resumes faster with AI-powered writing, ATS analysis, and one-click PDF export.
 
-## Development server
+![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Node](https://img.shields.io/badge/Node.js-20+-339933?logo=node.js&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey)
 
-To start a local development server, run:
+## Overview
 
-```bash
-ng serve
+AI Resume Builder is a modern SaaS-style Angular app for creating, improving, and exporting resumes.
+It combines a dynamic resume builder, live preview, AI writing tools, ATS/job-match analysis, and template-based PDF generation in a clean dashboard workflow.
+
+## Key Features
+
+- Dynamic resume builder with structured form sections
+- Live resume preview while editing
+- AI resume summary generation
+- AI bullet point improvement and rewrite
+- AI skill suggestions
+- ATS score analysis with actionable feedback
+- Job description match scoring
+- AI cover letter generation
+- Multiple resume templates
+- Dark/light mode support
+- Dashboard for resume management
+- PDF export using `html2pdf.js`
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | Angular 21, TypeScript, Angular Signals, RxJS |
+| UI & Styling | Angular Material, TailwindCSS, SCSS |
+| AI | OpenAI API (optional), Ollama-compatible endpoint support, local simulation fallback |
+| Platform | Angular SSR, Express, JWT auth, LocalStorage persistence |
+| Export | `html2pdf.js`, `jsPDF` |
+
+## Screenshots
+
+<!-- Replace with real screenshots -->
+
+| Dashboard | Resume Builder | ATS Analyzer |
+|---|---|---|
+| `docs/screenshots/dashboard.png` | `docs/screenshots/builder.png` | `docs/screenshots/ats-analyzer.png` |
+
+## Project Architecture
+
+```text
+src/
+├─ app/
+│  ├─ core/
+│  │  ├─ guards/
+│  │  ├─ interceptors/
+│  │  ├─ models/
+│  │  └─ services/
+│  ├─ features/
+│  │  ├─ auth/
+│  │  ├─ builder/
+│  │  ├─ dashboard/
+│  │  ├─ ai-tools/
+│  │  └─ preview/
+│  └─ shared/
+│     ├─ components/
+│     └─ pipes/
+├─ environments/
+├─ main.ts
+├─ main.server.ts
+└─ server.ts
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Installation
 
 ```bash
-ng generate component component-name
+git clone https://github.com/<your-username>/ai-resume-builder.git
+cd ai-resume-builder
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Run Locally
 
 ```bash
-ng generate --help
+# Start dev server
+npm start
+
+# Build for production
+npm run build
+
+# Run tests
+npm test
 ```
 
-## Building
+Open `http://localhost:4200` in your browser.
 
-To build the project run:
+## AI Configuration (OpenAI or Ollama)
+
+Set AI values in `src/environments/environment.ts` (and `environment.prod.ts` for production):
+
+```ts
+export const environment = {
+  aiApiUrl: 'https://api.openai.com/v1',
+  aiApiKey: 'YOUR_API_KEY',
+};
+```
+
+### Option A: OpenAI
+
+- `aiApiUrl`: `https://api.openai.com/v1`
+- `aiApiKey`: your OpenAI key
+
+### Option B: Ollama (OpenAI-compatible endpoint)
+
+- `aiApiUrl`: your Ollama API URL (example: `http://localhost:11434/v1`)
+- `aiApiKey`: optional based on your setup
+
+If no key is configured, the app uses local AI simulation for development.
+
+## Deployment
+
+### Standard Angular Build
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Deploy the generated browser build from `dist/` to your preferred static host.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### SSR Deployment
 
 ```bash
-ng test
+npm run build
+npm run serve:ssr:ai-resume-builder
 ```
 
-## Running end-to-end tests
+Use a Node.js host (Render, Railway, VPS, etc.) for SSR runtime.
 
-For end-to-end (e2e) testing, run:
+## Contributing
 
-```bash
-ng e2e
-```
+Contributions are welcome.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+1. Fork the repository
+2. Create a feature branch (`feature/your-feature`)
+3. Commit your changes
+4. Open a pull request
 
-## Additional Resources
+For major changes, open an issue first to discuss the proposal.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## License
+
+This repository currently has no license file.
+If you plan to accept open-source contributions, add a license (commonly MIT).
+
+## Support
+
+If this project helped you, please ⭐ the repository and share feedback via issues.

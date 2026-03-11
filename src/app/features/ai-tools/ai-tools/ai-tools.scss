@@ -1,0 +1,283 @@
+.ai-tools-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary, #1a1a2e);
+    margin: 0 0 4px;
+  }
+
+  p {
+    font-size: 15px;
+    color: var(--text-secondary, #6b7280);
+    margin: 0;
+  }
+}
+
+.no-resume-alert {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  margin-bottom: 24px;
+
+  mat-icon {
+    color: #f59e0b;
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #92400e;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #a16207;
+  }
+}
+
+.tab-text {
+  margin-left: 6px;
+}
+
+.tool-content {
+  padding: 24px 0;
+}
+
+.tool-card {
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  margin-bottom: 24px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    color: var(--text-primary, #1a1a2e);
+  }
+
+  .tool-desc {
+    font-size: 14px;
+    color: var(--text-secondary, #6b7280);
+    margin: 0 0 20px;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+
+  mat-form-field {
+    flex: 1;
+  }
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+  }
+}
+
+// Results
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  text-align: center;
+
+  .score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 6px solid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+
+    .score-value {
+      font-size: 36px;
+      font-weight: 800;
+    }
+
+    .score-label {
+      font-size: 14px;
+      color: var(--text-secondary, #6b7280);
+    }
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .score-desc {
+    font-size: 14px;
+    color: var(--text-secondary, #6b7280);
+    margin: 0;
+  }
+}
+
+.categories-card,
+.suggestions-card,
+.keywords-card {
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #e5e7eb);
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 16px;
+    color: var(--text-primary, #1a1a2e);
+  }
+}
+
+.category-row {
+  margin-bottom: 14px;
+
+  .category-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+
+    .cat-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .cat-score {
+      font-size: 13px;
+      color: var(--text-secondary, #6b7280);
+    }
+  }
+
+  .cat-feedback {
+    font-size: 12px;
+    color: var(--text-secondary, #6b7280);
+    margin: 4px 0 0;
+  }
+}
+
+.suggestion-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--text-primary, #374151);
+    border-bottom: 1px solid var(--border-color, #f3f4f6);
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      color: #f59e0b;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.keyword-group {
+  margin-bottom: 16px;
+
+  h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+}
+
+.keyword-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.keyword-chip {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &.matched {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  &.missing {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+}
+
+// Cover letter
+.cover-letter-card {
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #e5e7eb);
+
+  .cl-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+    }
+  }
+
+  .cl-content {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-primary, #374151);
+    white-space: pre-wrap;
+    padding: 20px;
+    background: var(--bg-primary, #f9fafb);
+    border-radius: 8px;
+  }
+}

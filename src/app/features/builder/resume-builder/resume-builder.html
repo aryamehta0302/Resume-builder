@@ -1,0 +1,507 @@
+<div class="builder-layout" [class.preview-hidden]="!showPreview()">
+  <!-- Left Panel: Form -->
+  <div class="builder-form-panel">
+    <!-- Toolbar -->
+    <div class="builder-toolbar">
+      <input
+        class="resume-title-input"
+        [value]="form.get('title')?.value"
+        (input)="form.get('title')?.setValue($any($event.target).value)"
+        placeholder="Resume Title"
+      />
+      <div class="toolbar-actions">
+        <button mat-icon-button matTooltip="Save" (click)="saveResume()">
+          <mat-icon>save</mat-icon>
+        </button>
+        <button mat-icon-button matTooltip="Export PDF" (click)="exportPdf()">
+          <mat-icon>picture_as_pdf</mat-icon>
+        </button>
+        <button mat-icon-button matTooltip="Print" (click)="printResume()">
+          <mat-icon>print</mat-icon>
+        </button>
+        <button mat-icon-button [matTooltip]="showPreview() ? 'Hide Preview' : 'Show Preview'" (click)="togglePreview()">
+          <mat-icon>{{ showPreview() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Form Tabs -->
+    <mat-tab-group [(selectedIndex)]="activeTab" class="builder-tabs" animationDuration="200ms">
+      <!-- Personal Info Tab -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon>person</mat-icon>
+          <span class="tab-label">Personal</span>
+        </ng-template>
+
+        <div class="tab-content" [formGroup]="form">
+          <div formGroupName="personalInfo">
+            <h3 class="section-title">Personal Information</h3>
+            <div class="form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>First Name</mat-label>
+                <input matInput formControlName="firstName" />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Last Name</mat-label>
+                <input matInput formControlName="lastName" />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email" type="email" />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Phone</mat-label>
+                <input matInput formControlName="phone" />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Location</mat-label>
+                <input matInput formControlName="location" placeholder="City, State" />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Job Title</mat-label>
+                <input matInput formControlName="title" placeholder="Software Engineer" />
+              </mat-form-field>
+            </div>
+
+            <div class="summary-section">
+              <div class="section-header">
+                <h3 class="section-title">Professional Summary</h3>
+                <app-ai-button label="Generate with AI" [loading]="aiGenerating()" (clicked)="generateSummary()"></app-ai-button>
+              </div>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Summary</mat-label>
+                <textarea matInput formControlName="summary" rows="4" placeholder="A brief professional summary..."></textarea>
+              </mat-form-field>
+            </div>
+
+            <h3 class="section-title">Online Presence</h3>
+            <div class="form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Website</mat-label>
+                <input matInput formControlName="website" placeholder="https://..." />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>LinkedIn</mat-label>
+                <input matInput formControlName="linkedin" placeholder="linkedin.com/in/..." />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>GitHub</mat-label>
+                <input matInput formControlName="github" placeholder="github.com/..." />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Portfolio</mat-label>
+                <input matInput formControlName="portfolio" />
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Experience Tab -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon>work</mat-icon>
+          <span class="tab-label">Experience</span>
+        </ng-template>
+
+        <div class="tab-content">
+          <div class="section-header">
+            <h3 class="section-title">Work Experience</h3>
+            <button mat-stroked-button (click)="addExperience()">
+              <mat-icon>add</mat-icon> Add Experience
+            </button>
+          </div>
+
+          <mat-accordion>
+            @for (exp of experienceArray.controls; track trackByIndex($index); let i = $index) {
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    {{ exp.get('position')?.value || 'New Position' }}
+                  </mat-panel-title>
+                  <mat-panel-description>
+                    {{ exp.get('company')?.value || 'Company' }}
+                  </mat-panel-description>
+                </mat-expansion-panel-header>
+
+                <div [formGroup]="$any(exp)" class="form-grid">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Position</mat-label>
+                    <input matInput formControlName="position" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Company</mat-label>
+                    <input matInput formControlName="company" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Location</mat-label>
+                    <input matInput formControlName="location" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Start Date</mat-label>
+                    <input matInput formControlName="startDate" placeholder="MM/YYYY" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>End Date</mat-label>
+                    <input matInput formControlName="endDate" placeholder="MM/YYYY or Present" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Description</mat-label>
+                    <textarea matInput formControlName="description" rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <!-- Bullet Points -->
+                <div class="bullet-points-section">
+                  <div class="section-header">
+                    <h4>Bullet Points</h4>
+                    <div class="bp-actions">
+                      <app-ai-button label="Improve All" [loading]="aiGenerating()" (clicked)="improveBulletPoint(i, 0)"></app-ai-button>
+                      <button mat-icon-button (click)="addBulletPoint(i)" matTooltip="Add bullet point">
+                        <mat-icon>add_circle</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+
+                  @for (bp of exp.get('bulletPoints')?.value; track $index; let j = $index) {
+                    <div class="bullet-point-row">
+                      <span class="bp-marker">•</span>
+                      <input
+                        class="bp-input"
+                        [value]="bp"
+                        (input)="updateBulletPoint(i, j, $any($event.target).value)"
+                        placeholder="Describe your achievement..."
+                      />
+                      <button mat-icon-button class="bp-action" (click)="improveBulletPoint(i, j)" matTooltip="Improve with AI">
+                        <mat-icon>auto_awesome</mat-icon>
+                      </button>
+                      <button mat-icon-button class="bp-action" (click)="removeBulletPoint(i, j)" matTooltip="Remove">
+                        <mat-icon>close</mat-icon>
+                      </button>
+                    </div>
+                  }
+                </div>
+
+                <mat-action-row>
+                  <button mat-button color="warn" (click)="removeExperience(i)">
+                    <mat-icon>delete</mat-icon> Remove
+                  </button>
+                </mat-action-row>
+              </mat-expansion-panel>
+            }
+          </mat-accordion>
+
+          @if (experienceArray.length === 0) {
+            <div class="empty-state">
+              <mat-icon>work_outline</mat-icon>
+              <p>No work experience added yet</p>
+              <button mat-stroked-button (click)="addExperience()">
+                <mat-icon>add</mat-icon> Add Your First Experience
+              </button>
+            </div>
+          }
+        </div>
+      </mat-tab>
+
+      <!-- Education Tab -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon>school</mat-icon>
+          <span class="tab-label">Education</span>
+        </ng-template>
+
+        <div class="tab-content">
+          <div class="section-header">
+            <h3 class="section-title">Education</h3>
+            <button mat-stroked-button (click)="addEducation()">
+              <mat-icon>add</mat-icon> Add Education
+            </button>
+          </div>
+
+          <mat-accordion>
+            @for (edu of educationArray.controls; track trackByIndex($index); let i = $index) {
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>{{ edu.get('institution')?.value || 'New Institution' }}</mat-panel-title>
+                  <mat-panel-description>{{ edu.get('degree')?.value }}</mat-panel-description>
+                </mat-expansion-panel-header>
+
+                <div [formGroup]="$any(edu)" class="form-grid">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Institution</mat-label>
+                    <input matInput formControlName="institution" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Degree</mat-label>
+                    <input matInput formControlName="degree" placeholder="Bachelor's, Master's..." />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Field of Study</mat-label>
+                    <input matInput formControlName="field" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>GPA</mat-label>
+                    <input matInput formControlName="gpa" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Start Date</mat-label>
+                    <input matInput formControlName="startDate" placeholder="MM/YYYY" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>End Date</mat-label>
+                    <input matInput formControlName="endDate" placeholder="MM/YYYY" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Description</mat-label>
+                    <textarea matInput formControlName="description" rows="2"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <mat-action-row>
+                  <button mat-button color="warn" (click)="removeEducation(i)">
+                    <mat-icon>delete</mat-icon> Remove
+                  </button>
+                </mat-action-row>
+              </mat-expansion-panel>
+            }
+          </mat-accordion>
+
+          @if (educationArray.length === 0) {
+            <div class="empty-state">
+              <mat-icon>school</mat-icon>
+              <p>No education entries yet</p>
+              <button mat-stroked-button (click)="addEducation()">
+                <mat-icon>add</mat-icon> Add Education
+              </button>
+            </div>
+          }
+        </div>
+      </mat-tab>
+
+      <!-- Skills Tab -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon>psychology</mat-icon>
+          <span class="tab-label">Skills</span>
+        </ng-template>
+
+        <div class="tab-content">
+          <div class="section-header">
+            <h3 class="section-title">Skills</h3>
+            <div class="section-actions">
+              <app-ai-button label="Suggest Skills" [loading]="aiGenerating()" (clicked)="suggestSkills()"></app-ai-button>
+              <button mat-stroked-button (click)="addSkill()">
+                <mat-icon>add</mat-icon> Add Skill
+              </button>
+            </div>
+          </div>
+
+          <div class="skills-grid">
+            @for (skill of skillsArray.controls; track trackByIndex($index); let i = $index) {
+              <div class="skill-card" [formGroup]="$any(skill)">
+                <div class="skill-card-content">
+                  <mat-form-field appearance="outline" class="skill-name">
+                    <mat-label>Skill</mat-label>
+                    <input matInput formControlName="name" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="skill-level">
+                    <mat-label>Level</mat-label>
+                    <mat-select formControlName="level">
+                      <mat-option value="beginner">Beginner</mat-option>
+                      <mat-option value="intermediate">Intermediate</mat-option>
+                      <mat-option value="advanced">Advanced</mat-option>
+                      <mat-option value="expert">Expert</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="skill-category">
+                    <mat-label>Category</mat-label>
+                    <input matInput formControlName="category" placeholder="e.g., Frontend" />
+                  </mat-form-field>
+                  <button mat-icon-button color="warn" (click)="removeSkill(i)" matTooltip="Remove">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+
+          @if (skillsArray.length === 0) {
+            <div class="empty-state">
+              <mat-icon>psychology</mat-icon>
+              <p>No skills added yet</p>
+              <button mat-stroked-button (click)="addSkill()">
+                <mat-icon>add</mat-icon> Add Your First Skill
+              </button>
+            </div>
+          }
+        </div>
+      </mat-tab>
+
+      <!-- Projects Tab -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon>rocket_launch</mat-icon>
+          <span class="tab-label">Projects</span>
+        </ng-template>
+
+        <div class="tab-content">
+          <div class="section-header">
+            <h3 class="section-title">Projects</h3>
+            <button mat-stroked-button (click)="addProject()">
+              <mat-icon>add</mat-icon> Add Project
+            </button>
+          </div>
+
+          <mat-accordion>
+            @for (proj of projectsArray.controls; track trackByIndex($index); let i = $index) {
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>{{ proj.get('name')?.value || 'New Project' }}</mat-panel-title>
+                </mat-expansion-panel-header>
+
+                <div [formGroup]="$any(proj)" class="form-grid">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Project Name</mat-label>
+                    <input matInput formControlName="name" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Live URL</mat-label>
+                    <input matInput formControlName="url" placeholder="https://..." />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>GitHub URL</mat-label>
+                    <input matInput formControlName="githubUrl" placeholder="https://github.com/..." />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Description</mat-label>
+                    <textarea matInput formControlName="description" rows="3"></textarea>
+                  </mat-form-field>
+                </div>
+
+                <mat-action-row>
+                  <button mat-button color="warn" (click)="removeProject(i)">
+                    <mat-icon>delete</mat-icon> Remove
+                  </button>
+                </mat-action-row>
+              </mat-expansion-panel>
+            }
+          </mat-accordion>
+
+          @if (projectsArray.length === 0) {
+            <div class="empty-state">
+              <mat-icon>rocket_launch</mat-icon>
+              <p>No projects added yet</p>
+              <button mat-stroked-button (click)="addProject()">
+                <mat-icon>add</mat-icon> Add Your First Project
+              </button>
+            </div>
+          }
+        </div>
+      </mat-tab>
+
+      <!-- More Tab (Certifications, Achievements, Social Links) -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon>more_horiz</mat-icon>
+          <span class="tab-label">More</span>
+        </ng-template>
+
+        <div class="tab-content">
+          <!-- Certifications -->
+          <div class="sub-section">
+            <div class="section-header">
+              <h3 class="section-title">Certifications</h3>
+              <button mat-stroked-button (click)="addCertification()">
+                <mat-icon>add</mat-icon> Add
+              </button>
+            </div>
+
+            @for (cert of certificationsArray.controls; track trackByIndex($index); let i = $index) {
+              <div class="inline-card" [formGroup]="$any(cert)">
+                <mat-form-field appearance="outline">
+                  <mat-label>Certification Name</mat-label>
+                  <input matInput formControlName="name" />
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Issuer</mat-label>
+                  <input matInput formControlName="issuer" />
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Date</mat-label>
+                  <input matInput formControlName="date" placeholder="MM/YYYY" />
+                </mat-form-field>
+                <button mat-icon-button color="warn" (click)="removeCertification(i)">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+            }
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <!-- Achievements -->
+          <div class="sub-section">
+            <div class="section-header">
+              <h3 class="section-title">Achievements</h3>
+              <button mat-stroked-button (click)="addAchievement()">
+                <mat-icon>add</mat-icon> Add
+              </button>
+            </div>
+
+            @for (ach of achievementsArray.controls; track trackByIndex($index); let i = $index) {
+              <div class="inline-card" [formGroup]="$any(ach)">
+                <mat-form-field appearance="outline">
+                  <mat-label>Title</mat-label>
+                  <input matInput formControlName="title" />
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Description</mat-label>
+                  <input matInput formControlName="description" />
+                </mat-form-field>
+                <button mat-icon-button color="warn" (click)="removeAchievement(i)">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+            }
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <!-- Social Links -->
+          <div class="sub-section">
+            <div class="section-header">
+              <h3 class="section-title">Social Links</h3>
+              <button mat-stroked-button (click)="addSocialLink()">
+                <mat-icon>add</mat-icon> Add
+              </button>
+            </div>
+
+            @for (link of socialLinksArray.controls; track trackByIndex($index); let i = $index) {
+              <div class="inline-card" [formGroup]="$any(link)">
+                <mat-form-field appearance="outline">
+                  <mat-label>Platform</mat-label>
+                  <input matInput formControlName="platform" placeholder="e.g., Twitter" />
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>URL</mat-label>
+                  <input matInput formControlName="url" />
+                </mat-form-field>
+                <button mat-icon-button color="warn" (click)="removeSocialLink(i)">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+
+  <!-- Right Panel: Live Preview -->
+  @if (showPreview()) {
+    <div class="builder-preview-panel">
+      <app-resume-preview [resume]="resumeData()"></app-resume-preview>
+    </div>
+  }
+</div>

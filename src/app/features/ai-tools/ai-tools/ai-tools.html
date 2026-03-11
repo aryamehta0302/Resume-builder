@@ -1,0 +1,233 @@
+<div class="ai-tools-container">
+  <div class="page-header">
+    <h1>AI Tools</h1>
+    <p>Leverage AI to optimize your resume, match jobs, and generate cover letters</p>
+  </div>
+
+  @if (!hasResume) {
+    <mat-card class="no-resume-alert">
+      <mat-icon>info</mat-icon>
+      <div>
+        <h3>No resume selected</h3>
+        <p>Create or open a resume from the dashboard to use AI tools</p>
+      </div>
+    </mat-card>
+  }
+
+  <mat-tab-group animationDuration="200ms">
+    <!-- ATS Score Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>assessment</mat-icon>
+        <span class="tab-text">ATS Score</span>
+      </ng-template>
+
+      <div class="tool-content">
+        <mat-card class="tool-card">
+          <h2>ATS Score Analyzer</h2>
+          <p class="tool-desc">Analyze how well your resume performs with Applicant Tracking Systems</p>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Job Description (optional)</mat-label>
+            <textarea matInput [(ngModel)]="jobDescription" rows="4" placeholder="Paste the job description to get keyword-specific analysis..."></textarea>
+          </mat-form-field>
+
+          <app-ai-button label="Analyze ATS Score" [loading]="isGenerating()" [disabled]="!hasResume" (clicked)="analyzeAts()"></app-ai-button>
+        </mat-card>
+
+        @if (atsResult(); as ats) {
+          <div class="results-grid">
+            <!-- Overall Score -->
+            <mat-card class="score-card">
+              <div class="score-circle" [style.border-color]="getScoreColor(ats.overallScore)">
+                <span class="score-value" [style.color]="getScoreColor(ats.overallScore)">{{ ats.overallScore }}</span>
+                <span class="score-label">/ 100</span>
+              </div>
+              <h3>ATS Score</h3>
+              <p class="score-desc">
+                @if (ats.overallScore >= 80) { Excellent! Your resume is well-optimized. }
+                @else if (ats.overallScore >= 60) { Good, but there's room for improvement. }
+                @else { Needs improvement. Follow the suggestions below. }
+              </p>
+            </mat-card>
+
+            <!-- Category Breakdown -->
+            <mat-card class="categories-card">
+              <h3>Score Breakdown</h3>
+              @for (cat of ats.categories; track cat.name) {
+                <div class="category-row">
+                  <div class="category-info">
+                    <span class="cat-name">{{ cat.name }}</span>
+                    <span class="cat-score">{{ cat.score }}/{{ cat.maxScore }}</span>
+                  </div>
+                  <mat-progress-bar
+                    mode="determinate"
+                    [value]="(cat.score / cat.maxScore) * 100"
+                    [color]="cat.score / cat.maxScore >= 0.7 ? 'primary' : 'warn'"
+                  ></mat-progress-bar>
+                  <p class="cat-feedback">{{ cat.feedback }}</p>
+                </div>
+              }
+            </mat-card>
+
+            <!-- Suggestions -->
+            <mat-card class="suggestions-card">
+              <h3>Improvement Suggestions</h3>
+              <ul class="suggestion-list">
+                @for (suggestion of ats.suggestions; track $index) {
+                  <li>
+                    <mat-icon>lightbulb</mat-icon>
+                    {{ suggestion }}
+                  </li>
+                }
+              </ul>
+            </mat-card>
+
+            <!-- Keywords -->
+            @if (ats.matchedKeywords.length > 0 || ats.missingKeywords.length > 0) {
+              <mat-card class="keywords-card">
+                <h3>Keywords Analysis</h3>
+                @if (ats.matchedKeywords.length > 0) {
+                  <div class="keyword-group">
+                    <h4>✅ Matched Keywords</h4>
+                    <div class="keyword-chips">
+                      @for (kw of ats.matchedKeywords; track $index) {
+                        <span class="keyword-chip matched">{{ kw }}</span>
+                      }
+                    </div>
+                  </div>
+                }
+                @if (ats.missingKeywords.length > 0) {
+                  <div class="keyword-group">
+                    <h4>❌ Missing Keywords</h4>
+                    <div class="keyword-chips">
+                      @for (kw of ats.missingKeywords; track $index) {
+                        <span class="keyword-chip missing">{{ kw }}</span>
+                      }
+                    </div>
+                  </div>
+                }
+              </mat-card>
+            }
+          </div>
+        }
+      </div>
+    </mat-tab>
+
+    <!-- Job Match Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>work</mat-icon>
+        <span class="tab-text">Job Match</span>
+      </ng-template>
+
+      <div class="tool-content">
+        <mat-card class="tool-card">
+          <h2>Job Match Score</h2>
+          <p class="tool-desc">See how well your resume matches a specific job posting</p>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Job Description</mat-label>
+            <textarea matInput [(ngModel)]="jobDescription" rows="6" placeholder="Paste the full job description here..."></textarea>
+          </mat-form-field>
+
+          <app-ai-button label="Calculate Match Score" [loading]="isGenerating()" [disabled]="!hasResume || !jobDescription" (clicked)="analyzeJobMatch()"></app-ai-button>
+        </mat-card>
+
+        @if (jobMatchResult(); as match) {
+          <div class="results-grid">
+            <mat-card class="score-card">
+              <div class="score-circle" [style.border-color]="getScoreColor(match.matchScore)">
+                <span class="score-value" [style.color]="getScoreColor(match.matchScore)">{{ match.matchScore }}%</span>
+              </div>
+              <h3>Match Score</h3>
+            </mat-card>
+
+            <mat-card class="keywords-card">
+              <h3>Skills Analysis</h3>
+              @if (match.matchedSkills.length > 0) {
+                <div class="keyword-group">
+                  <h4>✅ Matching Skills</h4>
+                  <div class="keyword-chips">
+                    @for (skill of match.matchedSkills; track $index) {
+                      <span class="keyword-chip matched">{{ skill }}</span>
+                    }
+                  </div>
+                </div>
+              }
+              @if (match.missingSkills.length > 0) {
+                <div class="keyword-group">
+                  <h4>📝 Skills to Add</h4>
+                  <div class="keyword-chips">
+                    @for (skill of match.missingSkills; track $index) {
+                      <span class="keyword-chip missing">{{ skill }}</span>
+                    }
+                  </div>
+                </div>
+              }
+            </mat-card>
+
+            <mat-card class="suggestions-card">
+              <h3>Recommendations</h3>
+              <ul class="suggestion-list">
+                @for (s of match.suggestions; track $index) {
+                  <li><mat-icon>lightbulb</mat-icon> {{ s }}</li>
+                }
+              </ul>
+            </mat-card>
+          </div>
+        }
+      </div>
+    </mat-tab>
+
+    <!-- Cover Letter Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>mail</mat-icon>
+        <span class="tab-text">Cover Letter</span>
+      </ng-template>
+
+      <div class="tool-content">
+        <mat-card class="tool-card">
+          <h2>AI Cover Letter Generator</h2>
+          <p class="tool-desc">Generate a personalized cover letter based on your resume</p>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Company Name</mat-label>
+              <input matInput [(ngModel)]="companyName" placeholder="e.g., Google" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Tone</mat-label>
+              <mat-select [(ngModel)]="coverLetterTone">
+                <mat-option value="professional">Professional</mat-option>
+                <mat-option value="casual">Casual</mat-option>
+                <mat-option value="creative">Creative</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Job Description</mat-label>
+            <textarea matInput [(ngModel)]="jobDescription" rows="4" placeholder="Paste the job description..."></textarea>
+          </mat-form-field>
+
+          <app-ai-button label="Generate Cover Letter" [loading]="isGenerating()" [disabled]="!hasResume" (clicked)="generateCoverLetter()"></app-ai-button>
+        </mat-card>
+
+        @if (coverLetter()) {
+          <mat-card class="cover-letter-card">
+            <div class="cl-header">
+              <h3>Generated Cover Letter</h3>
+              <button mat-icon-button (click)="copyToClipboard(coverLetter())" matTooltip="Copy">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            </div>
+            <div class="cl-content">{{ coverLetter() }}</div>
+          </mat-card>
+        }
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

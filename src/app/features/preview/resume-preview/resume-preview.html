@@ -1,0 +1,46 @@
+<div class="preview-wrapper">
+  <!-- Template Selector -->
+  <div class="template-selector">
+    <span class="selector-label">Template:</span>
+    @for (tmpl of templates; track tmpl.value) {
+      <button
+        mat-stroked-button
+        class="tmpl-btn"
+        [class.active]="resume()?.template === tmpl.value"
+        (click)="changeTemplate(tmpl.value)"
+        [matTooltip]="tmpl.label"
+      >
+        <mat-icon>{{ tmpl.icon }}</mat-icon>
+        <span class="tmpl-label">{{ tmpl.label }}</span>
+      </button>
+    }
+  </div>
+
+  <!-- Resume Preview Container -->
+  <div class="preview-container" id="resume-preview">
+    @if (resume(); as r) {
+      @switch (r.template) {
+        @case ('modern') {
+          <app-modern-template [resume]="r"></app-modern-template>
+        }
+        @case ('minimalist') {
+          <app-minimalist-template [resume]="r"></app-minimalist-template>
+        }
+        @case ('creative') {
+          <app-creative-template [resume]="r"></app-creative-template>
+        }
+        @case ('corporate') {
+          <app-corporate-template [resume]="r"></app-corporate-template>
+        }
+        @default {
+          <app-modern-template [resume]="r"></app-modern-template>
+        }
+      }
+    } @else {
+      <div class="no-preview">
+        <mat-icon>description</mat-icon>
+        <p>Start filling in your details to see the preview</p>
+      </div>
+    }
+  </div>
+</div>

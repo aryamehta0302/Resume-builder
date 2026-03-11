@@ -1,0 +1,159 @@
+.corporate-resume {
+  min-height: 1100px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #2d2d2d;
+  position: relative;
+}
+
+.header-stripe {
+  height: 6px;
+  width: 100%;
+}
+
+.resume-content {
+  padding: 36px 48px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+
+  .name {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #1a1a1a;
+  }
+
+  .title {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 6px 0 12px;
+  }
+
+  .contact-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 12px;
+    color: #555;
+
+    span + span::before {
+      content: '|';
+      margin-right: 4px;
+      color: #ccc;
+    }
+
+    &.links {
+      margin-top: 4px;
+    }
+  }
+}
+
+.section {
+  margin-bottom: 24px;
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid;
+    color: #1a1a1a;
+  }
+}
+
+.body-text {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.corp-entry {
+  margin-bottom: 16px;
+
+  .entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .entry-position {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+    color: #1a1a1a;
+  }
+
+  .entry-company {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 2px 0 0;
+  }
+
+  .entry-dates {
+    font-size: 12px;
+    color: #888;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+}
+
+.corp-bullets {
+  margin: 6px 0 0;
+  padding-left: 18px;
+
+  li {
+    font-size: 13px;
+    color: #444;
+    margin-bottom: 3px;
+    line-height: 1.6;
+  }
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.competencies-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.competency {
+  font-size: 12.5px;
+  padding: 4px 0 4px 10px;
+  border-left: 3px solid;
+  color: #444;
+}
+
+.cert-item {
+  font-size: 13px;
+  margin: 6px 0;
+  color: #444;
+
+  strong {
+    color: #1a1a1a;
+  }
+}
+
+@media print {
+  .resume-content {
+    padding: 20px 32px;
+  }
+}

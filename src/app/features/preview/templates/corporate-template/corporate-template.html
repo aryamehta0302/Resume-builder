@@ -1,0 +1,116 @@
+<div class="corporate-resume" [style.font-family]="resume().theme.fontFamily">
+  <!-- Header with accent stripe -->
+  <div class="header-stripe" [style.background]="resume().theme.primaryColor"></div>
+
+  <div class="resume-content">
+    <header class="header">
+      <h1 class="name">{{ resume().personalInfo.firstName }} {{ resume().personalInfo.lastName }}</h1>
+      @if (resume().personalInfo.title) {
+        <p class="title" [style.color]="resume().theme.primaryColor">{{ resume().personalInfo.title }}</p>
+      }
+      <div class="contact-bar">
+        @if (resume().personalInfo.email) { <span>{{ resume().personalInfo.email }}</span> }
+        @if (resume().personalInfo.phone) { <span>{{ resume().personalInfo.phone }}</span> }
+        @if (resume().personalInfo.location) { <span>{{ resume().personalInfo.location }}</span> }
+      </div>
+      <div class="contact-bar links">
+        @if (resume().personalInfo.linkedin) { <span>{{ resume().personalInfo.linkedin }}</span> }
+        @if (resume().personalInfo.github) { <span>{{ resume().personalInfo.github }}</span> }
+        @if (resume().personalInfo.website) { <span>{{ resume().personalInfo.website }}</span> }
+      </div>
+    </header>
+
+    @if (resume().personalInfo.summary) {
+      <section class="section">
+        <h2 class="section-title" [style.border-color]="resume().theme.primaryColor">EXECUTIVE SUMMARY</h2>
+        <p class="body-text">{{ resume().personalInfo.summary }}</p>
+      </section>
+    }
+
+    @if (resume().experience.length > 0) {
+      <section class="section">
+        <h2 class="section-title" [style.border-color]="resume().theme.primaryColor">PROFESSIONAL EXPERIENCE</h2>
+        @for (exp of resume().experience; track exp.id) {
+          <div class="corp-entry">
+            <div class="entry-top">
+              <div>
+                <h3 class="entry-position">{{ exp.position }}</h3>
+                <p class="entry-company" [style.color]="resume().theme.primaryColor">
+                  {{ exp.company }}@if (exp.location) { – {{ exp.location }}}
+                </p>
+              </div>
+              <span class="entry-dates">{{ exp.startDate }} – {{ exp.current ? 'Present' : exp.endDate }}</span>
+            </div>
+            @if (exp.bulletPoints.length > 0) {
+              <ul class="corp-bullets">
+                @for (bp of exp.bulletPoints; track $index) {
+                  @if (bp) { <li>{{ bp }}</li> }
+                }
+              </ul>
+            }
+          </div>
+        }
+      </section>
+    }
+
+    @if (resume().education.length > 0) {
+      <section class="section">
+        <h2 class="section-title" [style.border-color]="resume().theme.primaryColor">EDUCATION</h2>
+        @for (edu of resume().education; track edu.id) {
+          <div class="corp-entry">
+            <div class="entry-top">
+              <div>
+                <h3 class="entry-position">{{ edu.degree }}@if (edu.field) {, {{ edu.field }}}</h3>
+                <p class="entry-company" [style.color]="resume().theme.primaryColor">{{ edu.institution }}</p>
+              </div>
+              <span class="entry-dates">{{ edu.startDate }} – {{ edu.current ? 'Present' : edu.endDate }}</span>
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+    <div class="two-column">
+      @if (resume().skills.length > 0) {
+        <section class="section">
+          <h2 class="section-title" [style.border-color]="resume().theme.primaryColor">CORE COMPETENCIES</h2>
+          <div class="competencies-grid">
+            @for (skill of resume().skills; track skill.id) {
+              <span class="competency" [style.border-left-color]="resume().theme.primaryColor">{{ skill.name }}</span>
+            }
+          </div>
+        </section>
+      }
+
+      @if (resume().certifications.length > 0) {
+        <section class="section">
+          <h2 class="section-title" [style.border-color]="resume().theme.primaryColor">CERTIFICATIONS</h2>
+          @for (cert of resume().certifications; track cert.id) {
+            <p class="cert-item"><strong>{{ cert.name }}</strong><br/>{{ cert.issuer }}@if (cert.date) { | {{ cert.date }}}</p>
+          }
+        </section>
+      }
+    </div>
+
+    @if (resume().projects.length > 0) {
+      <section class="section">
+        <h2 class="section-title" [style.border-color]="resume().theme.primaryColor">KEY PROJECTS</h2>
+        @for (proj of resume().projects; track proj.id) {
+          <div class="corp-entry">
+            <h3 class="entry-position">{{ proj.name }}</h3>
+            @if (proj.description) { <p class="body-text">{{ proj.description }}</p> }
+          </div>
+        }
+      </section>
+    }
+
+    @if (resume().achievements.length > 0) {
+      <section class="section">
+        <h2 class="section-title" [style.border-color]="resume().theme.primaryColor">AWARDS & ACHIEVEMENTS</h2>
+        @for (ach of resume().achievements; track ach.id) {
+          <p class="cert-item"><strong>{{ ach.title }}</strong>@if (ach.description) { – {{ ach.description }}}</p>
+        }
+      </section>
+    }
+  </div>
+</div>

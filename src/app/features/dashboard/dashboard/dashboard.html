@@ -1,0 +1,113 @@
+<div class="dashboard-container">
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <div class="welcome-text">
+      <h1>Welcome back, {{ auth.user()?.displayName ?? 'User' }}! 👋</h1>
+      <p>Manage your resumes, track performance, and create new ones</p>
+    </div>
+    <button mat-flat-button class="create-btn" (click)="createResume()">
+      <mat-icon>add</mat-icon>
+      Create New Resume
+    </button>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-row">
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon" style="color: #6366f1">description</mat-icon>
+      <div class="stat-info">
+        <span class="stat-value">{{ resumeService.resumeCount() }}</span>
+        <span class="stat-label">Resumes</span>
+      </div>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon" style="color: #10b981">download</mat-icon>
+      <div class="stat-info">
+        <span class="stat-value">{{ totalDownloads }}</span>
+        <span class="stat-label">Downloads</span>
+      </div>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon" style="color: #f59e0b">auto_awesome</mat-icon>
+      <div class="stat-info">
+        <span class="stat-value">AI</span>
+        <span class="stat-label">Powered</span>
+      </div>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-icon class="stat-icon" style="color: #3b82f6">workspace_premium</mat-icon>
+      <div class="stat-info">
+        <span class="stat-value">{{ auth.user()?.plan | titlecase }}</span>
+        <span class="stat-label">Plan</span>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Resumes Section -->
+  <div class="resumes-section">
+    <div class="section-header">
+      <h2>Your Resumes</h2>
+      <div class="header-actions">
+        <button mat-icon-button (click)="toggleView()" [matTooltip]="viewMode() === 'grid' ? 'List view' : 'Grid view'">
+          <mat-icon>{{ viewMode() === 'grid' ? 'view_list' : 'grid_view' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    @if (resumeService.resumes().length === 0) {
+      <!-- Empty State -->
+      <div class="empty-dashboard">
+        <div class="empty-illustration">
+          <mat-icon>note_add</mat-icon>
+        </div>
+        <h3>No resumes yet</h3>
+        <p>Create your first AI-powered resume and stand out from the crowd</p>
+        <button mat-flat-button class="create-btn" (click)="createResume()">
+          <mat-icon>add</mat-icon>
+          Create Your First Resume
+        </button>
+      </div>
+    } @else {
+      <!-- Resume Grid/List -->
+      <div class="resume-grid" [class.list-view]="viewMode() === 'list'">
+        <!-- Create New Card -->
+        <mat-card class="resume-card create-card" (click)="createResume()">
+          <div class="create-card-content">
+            <mat-icon>add_circle_outline</mat-icon>
+            <span>Create New</span>
+          </div>
+        </mat-card>
+
+        @for (resume of resumeService.resumes(); track resume.id) {
+          <mat-card class="resume-card" (click)="editResume(resume)">
+            <div class="resume-card-header" [style.background]="getTemplateColor(resume.template)">
+              <mat-icon>{{ getTemplateIcon(resume.template) }}</mat-icon>
+              <span class="template-label">{{ resume.template | titlecase }}</span>
+            </div>
+            <mat-card-content class="resume-card-body">
+              <h3 class="resume-title">{{ resume.title }}</h3>
+              <p class="resume-meta">
+                Updated {{ resume.updatedAt | date:'MMM d, y' }}
+              </p>
+              <div class="resume-stats">
+                <span class="stat"><mat-icon>download</mat-icon> {{ resume.downloads }}</span>
+                <span class="stat"><mat-icon>history</mat-icon> v{{ resume.version }}</span>
+              </div>
+            </mat-card-content>
+            <div class="resume-card-actions">
+              <button mat-icon-button (click)="editResume(resume); $event.stopPropagation()" matTooltip="Edit">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button (click)="duplicateResume(resume); $event.stopPropagation()" matTooltip="Duplicate">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+              <button mat-icon-button (click)="deleteResume(resume); $event.stopPropagation()" matTooltip="Delete" class="delete-btn">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </mat-card>
+        }
+      </div>
+    }
+  </div>
+</div>
